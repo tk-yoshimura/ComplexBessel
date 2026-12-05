@@ -2,20 +2,20 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TYoshimura.DoubleDouble" Version="4.2.3" />
-    <PackageReference Include="TYoshimura.MultiPrecision" Version="6.5.0" />
-    <PackageReference Include="TYoshimura.MultiPrecision.Complex" Version="1.4.0" />
+    <PackageReference Include="TYoshimura.DoubleDouble" Version="5.1.1" />
+    <PackageReference Include="TYoshimura.MultiPrecision" Version="7.1.0" />
+    <PackageReference Include="TYoshimura.MultiPrecision.Complex" Version="2.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="DDoubleOptimizedBessel">
-      <HintPath>..\DDoubleOptimizedBessel\bin\Debug\net8.0\DDoubleOptimizedBessel.dll</HintPath>
+      <HintPath>..\DDoubleOptimizedBessel\bin\Debug\net10.0\DDoubleOptimizedBessel.dll</HintPath>
     </Reference>
   </ItemGroup>
 

@@ -7,7 +7,7 @@ mpf.mp.dps = 128
 
 fs = {"besselj": mpf.besselj, "bessely": mpf.bessely, "besseli": mpf.besseli, "besselk": mpf.besselk}
 nus = np.arange(-64, 64+1, 1) / 4
-xs = [1/256, 1/128, 1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 38.625, 38.75, 38.875, 64]
+xs = [1/256, 1/128, 1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 38.625, 38.75, 38.875, 39, 64]
 
 for fname in fs.keys():
     dirpath = f"../mpmath_expected/{fname}_real/"
@@ -15,12 +15,23 @@ for fname in fs.keys():
 
     func = fs[fname]
 
+    f_com = open(f"{dirpath}/{fname}_real.txt", "w")
+
     for x in tqdm.tqdm(xs, f"Processing... {fname}", total=len(xs)):
+
+        x_str = str(x).replace(".", "p")
+
+        f_com.write(f"ddouble[] x{x_str}_expecteds = {{\n")
 
         f = open(f"{dirpath}/{fname}_real_x{x}.csv", "w")
 
         for nu in nus:
             y = func(nu, x)
             f.write(f"{mpf.nstr(y, 40, strip_zeros=False, min_fixed=2, max_fixed=1)}\n")
+            f_com.write(f"    \"{mpf.nstr(y, 40, strip_zeros=False, min_fixed=2, max_fixed=1)}\",\n")
+
+        f_com.write("};\n")
 
         f.close()
+
+    f_com.close()

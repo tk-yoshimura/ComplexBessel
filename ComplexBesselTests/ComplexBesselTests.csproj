@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
@@ -20,13 +20,13 @@
     <PackageReference Include="MSTest" Version="3.6.3" />
     <PackageReference Include="MSTest.TestAdapter" Version="3.6.3" />
     <PackageReference Include="MSTest.TestFramework" Version="3.6.3" />
-    <PackageReference Include="TYoshimura.MultiPrecision" Version="6.5.0" />
-    <PackageReference Include="TYoshimura.MultiPrecision.Complex" Version="1.4.0" />
+    <PackageReference Include="TYoshimura.MultiPrecision" Version="7.1.0" />
+    <PackageReference Include="TYoshimura.MultiPrecision.Complex" Version="2.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="ComplexBessel">
-      <HintPath>..\ComplexBessel\bin\Debug\net8.0\ComplexBessel.dll</HintPath>
+      <HintPath>..\ComplexBessel\bin\Debug\net10.0\ComplexBessel.dll</HintPath>
     </Reference>
   </ItemGroup>
 

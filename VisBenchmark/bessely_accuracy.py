@@ -1,9 +1,10 @@
+import os
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-for nu in np.arange(-64, 64 + 1) / 4:
+for nu in np.arange(-256, 256 + 1) / 16:
     plt.clf()
 
     fig = plt.figure(figsize=(6, 6))
@@ -19,6 +20,9 @@ for nu in np.arange(-64, 64 + 1) / 4:
         nu = int(nu)
 
     filename = f"bessely_nu{nu}_accuracy"
+
+    if not os.path.exists(f"../results_ddouble/{filename}.csv"):
+        continue
 
     data = pd.read_csv(f"../results_ddouble/{filename}.csv")
 
